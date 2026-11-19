@@ -80,7 +80,7 @@ deps.iris = "1.11.4+26.2-fabric"
 
 ["26.1-neoforge"]
 deps.minecraft="26.1"
-version_range="[26.1,26.2]"
+version_range="[26.1,26.2)"
 deps.neoforge="26.1.0.19-beta"
 deps.iris = "1.11.4+26.2-fabric"
 
@@ -93,7 +93,7 @@ deps.iris = "1.11.4+26.2-fabric"
 
 ["26.2-neoforge"]
 deps.minecraft="26.2"
-version_range="[26.2,26.3]"
+version_range="[26.2,26.3)"
 deps.neoforge="26.2.0.95"
 deps.iris = "1.11.4+26.2-fabric"
 
@@ -106,6 +106,6 @@ deps.iris = "1.11.7+26.3-fabric"
 
 ["26.3-neoforge"]
 deps.minecraft="26.3"
-version_range="[26.3,26.4]"
+version_range="26.3"
 deps.neoforge="26.3.0.113"
 deps.iris = "1.11.7+26.3-fabric"
