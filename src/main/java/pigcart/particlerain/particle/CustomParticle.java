@@ -147,7 +147,7 @@ public class CustomParticle extends WeatherParticle {
             float renderDistance = data.spawnPos.renderDistance();
             int falloff = 3;
             float falloffDist = renderDistance / falloff;
-            alpha = Mth.lerp(Mth.clamp(((distance + falloffDist) / falloffDist) - falloff, 0, 1), data.opacity, 0);
+            alpha = Mth.lerp(Math.clamp(((distance + falloffDist) / falloffDist) - falloff, 0, 1), data.opacity, 0);
         }
         if (data.rotationType == ParticleData.RotationType.VERTICAL) {
             float angle = getPitchAngleToCamera();
@@ -307,7 +307,7 @@ public class CustomParticle extends WeatherParticle {
         transformedOffset.rotateAxis(angle, axis.x, axis.y, axis.z);
         quaternion.mul(Axis.YP.rotation(Math.atan2(transformedOffset.x, transformedOffset.z) + Mth.PI));
         // decide particle length from speed or collision progress
-        float stretchFactor = Mth.clamp(deltaMotion.lengthSquared(), 0.25F, 1.0F);
+        float stretchFactor = Math.clamp(deltaMotion.lengthSquared(), 0.25F, 1.0F);
         if (doCollisionAnim) {
             float collisionProg = Mth.lerp(tickPercent, oCollisionAnimProgress, collisionAnimProgress);
             if (collisionProg < stretchFactor) stretchFactor = collisionProg;

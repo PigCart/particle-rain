@@ -41,7 +41,12 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
             this.widgets = ImmutableList.copyOf(widgets);
         }
 
-        //? >=26.1 {
+        //? >=26.4 {
+        /*@Override
+        public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
+            renderEntryWidgets(guiGraphics, this.getContentY(), -1, -1, -1);
+        }
+        *///?} >=26.1 {
         /*@Override
         public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
             renderEntryWidgets(guiGraphics, this.getContentY(), mouseX, mouseY, partialTick);
@@ -62,7 +67,7 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Row> {
             for (AbstractWidget widget : this.widgets) {
                 widget.setY(contentY);
                 widget.setX(((AbstractWidgetAccess)widget).pigcart$getOffset() + padding);
-                widget./*?>=26.1{*//*extractRenderState*//*?}else{*/render/*?}*/(guiGraphics, mouseX, mouseY, partialTick);
+                widget./*?>=26.1{*//*extractRenderState*//*?}else{*/render/*?}*/(guiGraphics/*?<26.4 {*/, mouseX, mouseY, partialTick/*?}*/);
             }
         }
 

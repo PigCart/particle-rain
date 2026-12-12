@@ -26,21 +26,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-//? >=1.21.11 {
-/*import net.minecraft.world.attribute.EnvironmentAttributes;
-*///?}
-//? >=1.21.9 {
-/*import net.minecraft.data.AtlasIds;
-import pigcart.particlerain.config.ParticleData;
-*///?} else {
-import pigcart.particlerain.mixin.access.ParticleEngineAccessor;
-//?}
 
 import java.awt.Color;
 import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class VersionUtil {
@@ -207,7 +199,8 @@ public class VersionUtil {
 
     public static int getCloudHeight(ClientLevel level, BlockPos pos) {
         //? if >=1.21.11 {
-        /*return level.environmentAttributes().getValue(EnvironmentAttributes.CLOUD_HEIGHT, pos).intValue();
+        /*return level.environmentAttributes().getValue(
+                net.minecraft.world.attribute.EnvironmentAttributes.CLOUD_HEIGHT, pos).intValue();
         *///?} else if >=1.21.6 {
         /*return level.dimensionType().cloudHeight().isPresent() ? level.dimensionType().cloudHeight().get() : 0;
         *///?} else {
@@ -233,9 +226,9 @@ public class VersionUtil {
 
     public static TextureAtlasSprite getSprite(ResourceLocation id) {
         //? if >= 1.21.9 {
-        /*return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.PARTICLES).getSprite(id);
+        /*return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES).getSprite(id);
         *///?} else {
-        return ((ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
+        return ((pigcart.particlerain.mixin.access.ParticleEngineAccessor) Minecraft.getInstance().particleEngine).getTextureAtlas().getSprite(id);
         //?}
     }
 
@@ -302,6 +295,25 @@ public class VersionUtil {
         /*Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.literal(message));
          *///?} else {
         Minecraft.getInstance().gui.getChat().addMessage(Component.literal(message));
+        //?}
+    }
+
+    public static void registerDebugEntry(String id, Supplier<List<String>> lines) {
+        //? fabric {
+        //? >=26.4 {
+        /*Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.DEBUG_SCREEN_ENTRY,
+                getId(id),
+                (displayer, level, clientChunk, serverChunk) ->
+                        displayer.addToGroup(net.minecraft.client.gui.components.debug.
+                                DebugGroup.Builder.titleless().build(), lines.get())
+        );
+        *///?} >=1.21.9 {
+        /*net.minecraft.client.gui.components.debug.DebugScreenEntries.register(getId(id),
+                (display, level, clientChunk, serverChunk) ->
+                        display.addToGroup(getId(id), lines.get())
+        );
+        *///?}
         //?}
     }
 }

@@ -26,6 +26,7 @@ stonecutter {
                 }
             }
 
+        mc("26.4",   "fabric", "neoforge")
         mc("26.3",   "fabric", "neoforge")
         mc("26.2",   "fabric", "neoforge")
         mc("26.1",   "fabric", "neoforge")

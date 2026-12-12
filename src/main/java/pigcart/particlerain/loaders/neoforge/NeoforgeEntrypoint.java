@@ -4,8 +4,6 @@
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -16,7 +14,6 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -25,18 +22,9 @@ import pigcart.particlerain.ParticleLoader;
 import pigcart.particlerain.ParticleRain;
 import pigcart.particlerain.VersionUtil;
 import pigcart.particlerain.config.ConfigManager;
-import pigcart.particlerain.particle.*;
 
 @Mod(ParticleRain.MOD_ID)
 public class NeoforgeEntrypoint {
-
-    public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, ParticleRain.MOD_ID);
-
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> STREAK = registerParticle("streak");
-
-    private static DeferredHolder<ParticleType<?>, SimpleParticleType> registerParticle(String name) {
-        return PARTICLE_TYPES.register(name, () -> new SimpleParticleType(true));
-    }
 
     public static void onTick(ClientTickEvent.Post event) {
         ParticleRain.onTick(Minecraft.getInstance());
@@ -45,12 +33,6 @@ public class NeoforgeEntrypoint {
     public static void onRegisterCommands(RegisterClientCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(ParticleRain.getCommands());
-    }
-
-    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
-        //TODO
-        event.registerSpriteSet(STREAK.get(), StreakParticle.Provider::new);
-        ParticleRain.STREAK = STREAK.get();
     }
 
     public static void onRegisterReloadListeners(
@@ -83,8 +65,6 @@ public class NeoforgeEntrypoint {
 
         NeoForge.EVENT_BUS.addListener(NeoforgeEntrypoint::onTick);
         NeoForge.EVENT_BUS.addListener(NeoforgeEntrypoint::onRegisterCommands);
-        PARTICLE_TYPES.register(eventBus);
-        eventBus.addListener(NeoforgeEntrypoint::onRegisterParticleProviders);
         eventBus.addListener(NeoforgeEntrypoint::onRegisterReloadListeners);
         ModLoadingContext.get().registerExtensionPoint(
                 IConfigScreenFactory.class,

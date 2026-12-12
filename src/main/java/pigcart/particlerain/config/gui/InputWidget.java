@@ -71,7 +71,10 @@ public class InputWidget extends EditBox {
     }
 
     @Override
-    //? >=26.1 {
+    //? >=26.4 {
+    /*public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractWidgetRenderState(guiGraphics);
+    *///?} >=26.1 {
     /*public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
         super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, a);
     *///?} else {

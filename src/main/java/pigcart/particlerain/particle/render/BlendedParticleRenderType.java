@@ -1,6 +1,34 @@
 package pigcart.particlerain.particle.render;
 
-//? if >=26.3 {
+//? if >=26.4 {
+/*import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+
+public class BlendedParticleRenderType {
+
+    public static final ParticleRenderPipelineVariant PIPELINE_VARIANT = new ParticleRenderPipelineVariant(
+			"particlerain_blended",
+            new ColorTargetState(BlendFunction.TRANSLUCENT),
+            new DepthStencilState(CompareOp.GREATER_THAN, false),
+            true,
+            false
+    );
+    public static final SingleQuadParticle.Layer INSTANCE =
+            new SingleQuadParticle.Layer(
+                    true,
+                    TextureAtlas.LOCATION_PARTICLES,
+                    stage -> RenderPipelines.particle(
+                            new RenderPipelines.ParticleParameters(PIPELINE_VARIANT, stage)
+                    )
+            );
+}
+*///?} elif >=26.3 {
 /*import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -21,7 +49,7 @@ public class BlendedParticleRenderType {
     public static final SingleQuadParticle.Layer INSTANCE =
             new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, BLENDED_PARTICLE, RenderPipelines.OIT_PARTICLE);
 }
-*///?} else if >=1.21.9 {
+*///?} elif >=1.21.9 {
 /*import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.particle.SingleQuadParticle;

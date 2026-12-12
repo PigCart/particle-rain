@@ -25,11 +25,6 @@ public class FabricEntrypoint implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        //TODO
-        ParticleRain.STREAK = registerParticle("streak");
-        //~ if >=26.1 ParticleFactoryRegistry -> ParticleProviderRegistry
-        ParticleFactoryRegistry.getInstance().register(ParticleRain.STREAK, StreakParticle.Provider::new);
-
         ParticleRain.onInitializeClient();
 
         ClientTickEvents.END_CLIENT_TICK.register(ParticleRain::onTick);
@@ -48,9 +43,6 @@ public class FabricEntrypoint implements ClientModInitializer {
                 return VersionUtil.getId("reload");
             }
         });
-    }
-    private SimpleParticleType registerParticle(String name) {
-        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, VersionUtil.getId(name), FabricParticleTypes.simple(true));
     }
 }
 //?}

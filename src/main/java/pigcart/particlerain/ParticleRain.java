@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -24,8 +23,7 @@ import pigcart.particlerain.compat.WindLinkCompat;
 import pigcart.particlerain.config.ConfigData;
 import pigcart.particlerain.config.ConfigManager;
 //? if >=1.21.9 {
-/*import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import pigcart.particlerain.particle.render.BlendedParticleRenderType;
+/*import pigcart.particlerain.particle.render.BlendedParticleRenderType;
 *///?}
 
 import java.util.ArrayList;
@@ -40,8 +38,6 @@ public class ParticleRain {
     public static final String MOD_ID = "particlerain";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final TagKey<Biome> IS_OVERWORLD = TagKey.create(Registries.BIOME, VersionUtil.getId("c","in_overworld"));
-
-    public static SimpleParticleType STREAK;
 
     public static Set<String> legacyParticleIds = Set.of("streak");
 
@@ -94,19 +90,10 @@ public class ParticleRain {
         WEATHER_SANDSTORM = createSoundEvent("weather.sandstorm");
         WEATHER_SANDSTORM_ABOVE = createSoundEvent("weather.sandstorm.above");
 
-        //? if >=1.21.9 {
-        /*//? if fabric {
-        DebugScreenEntries.register(VersionUtil.getId("debug"),
-                (display, level, levelChunk, levelChunk2) ->
-                        display.addToGroup(VersionUtil.getId("debug_group"), getDebugLines())
-        );
-        DebugScreenEntries.register(VersionUtil.getId("biome_tags"),
-                (display, level, levelChunk, levelChunk2) ->
-                        display.addToGroup(VersionUtil.getId("biome_tags_group"), getBiomeTags())
-        );
-        //?}
+        VersionUtil.registerDebugEntry("debug", ParticleRain::getDebugLines);
+        VersionUtil.registerDebugEntry("biome_tags", ParticleRain::getBiomeTags);
+
         IrisCompat.registerRenderPipelines();
-        *///?}
     }
 
     public static void onTick(Minecraft client) {
@@ -196,6 +183,7 @@ public class ParticleRain {
     public static float yLevelWindMultiplier(double y) {
         int transitionStart = 50;
         int transitionDistance = 40;
-        return (float) Mth.clamp((y - transitionStart) / transitionDistance, 0, 1);
+        // Mth.clamp & java's Math.clamp dont exist across all versions
+        return (float) org.joml.Math.clamp((y - transitionStart) / transitionDistance, 0, 1);
     }
 }
