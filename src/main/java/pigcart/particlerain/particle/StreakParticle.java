@@ -14,14 +14,11 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.*;
 import pigcart.particlerain.VersionUtil;
-import pigcart.particlerain.TextureUtil;
 import pigcart.particlerain.config.ParticleData;
 //? if >=1.21.9 {
 /*import net.minecraft.client.renderer.state./^?>=26.1{^//^level.^//^?}^/QuadParticleRenderState;
-import net.minecraft.util.RandomSource;
 *///?}
 
-import static pigcart.particlerain.config.ConfigManager.getConfig;
 
 public class StreakParticle extends CustomParticle {
 
@@ -77,8 +74,12 @@ public class StreakParticle extends CustomParticle {
     public void tickCollisionAnim() {
         gravity = 0;
         yd = 0;
-        collisionAnimProgress -= 0.1F;
-        if (alpha <= 0) remove();
+        float next = collisionAnimProgress - 0.1f;
+        if (next <= 0) {
+            remove();
+        } else {
+            collisionAnimProgress = next;
+        }
     }
 
     @Override

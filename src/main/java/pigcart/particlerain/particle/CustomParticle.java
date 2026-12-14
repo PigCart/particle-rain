@@ -137,17 +137,22 @@ public class CustomParticle extends WeatherParticle {
     }
 
     public void tickFading() {
-        if (data.fadeType == ParticleData.FadeType.IN_AND_OUT) {
-            int halfLife = lifetime / 2;
-            this.alpha = (age < halfLife ? (float) age / (halfLife) : (float) (-age + lifetime) / halfLife) * data.opacity;
-        } else if (data.fadeType == ParticleData.FadeType.OUT) {
-            int halfLife = lifetime / 2;
-            this.alpha = (float) (-age + lifetime) / halfLife * data.opacity;
-        } else {
-            float renderDistance = data.spawnPos.renderDistance();
-            int falloff = 3;
-            float falloffDist = renderDistance / falloff;
-            alpha = Mth.lerp(Math.clamp(((distance + falloffDist) / falloffDist) - falloff, 0, 1), data.opacity, 0);
+        switch (data.fadeType) {
+            case IN_AND_OUT -> {
+                int halfLife = lifetime / 2;
+                this.alpha = (age < halfLife ? (float) age / (halfLife) : (float) (-age + lifetime) / halfLife) * data.opacity;
+            }
+            case OUT -> {
+                int halfLife = lifetime / 2;
+                this.alpha = (float) (-age + lifetime) / halfLife * data.opacity;
+            }
+            case DISTANCE -> {
+                float renderDistance = data.spawnPos.renderDistance();
+                int falloff = 3;
+                float falloffDist = renderDistance / falloff;
+                float delta = ((distance + falloffDist) / falloffDist) - falloff;
+                alpha = Mth.lerp(Math.clamp(0, 1, delta), data.opacity, 0);
+            }
         }
         if (data.rotationType == ParticleData.RotationType.VERTICAL) {
             float angle = getPitchAngleToCamera();
@@ -307,7 +312,7 @@ public class CustomParticle extends WeatherParticle {
         transformedOffset.rotateAxis(angle, axis.x, axis.y, axis.z);
         quaternion.mul(Axis.YP.rotation(Math.atan2(transformedOffset.x, transformedOffset.z) + Mth.PI));
         // decide particle length from speed or collision progress
-        float stretchFactor = Math.clamp(deltaMotion.lengthSquared(), 0.25F, 1.0F);
+        float stretchFactor = Math.clamp(0.25F, 1.0F, deltaMotion.lengthSquared());
         if (doCollisionAnim) {
             float collisionProg = Mth.lerp(tickPercent, oCollisionAnimProgress, collisionAnimProgress);
             if (collisionProg < stretchFactor) stretchFactor = collisionProg;

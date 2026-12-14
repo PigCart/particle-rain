@@ -6,7 +6,7 @@
 
 this mimics the version scheme used by minecraft between 2011 and 2024 and aims to communicate changes about the mod without making promises regarding compatibility.
 
-### to-do:
+### to-do maybe:
 - sleet
 - hail
 - weather transitions
@@ -19,7 +19,8 @@ this mimics the version scheme used by minecraft between 2011 and 2024 and aims 
 - updated chinese translations (ty Sasaki-Akari)
 - sync registries config option now only shows in fabric versions above 1.20.1
 - wind is no longer calculated if its strength is 0
-- for better or worse streaks now use the full particle config except for where they dont (rotation, fade type)
+- streaks now use the full particle config except for where they dont (rotation, fade type, spawn location)
+- fixed streaks sliding through blocks and creating drips indoors
 
 # v4.0.4
 ###### Nov 19, 2026
