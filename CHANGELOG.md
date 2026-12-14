@@ -17,6 +17,9 @@ this mimics the version scheme used by minecraft between 2011 and 2024 and aims 
 # v4.0.5
 - Added minecraft 26.4 support
 - updated chinese translations (ty Sasaki-Akari)
+- sync registries config option now only shows in fabric versions above 1.20.1
+- wind is no longer calculated if its strength is 0
+- for better or worse streaks now use the full particle config except for where they dont (rotation, fade type)
 
 # v4.0.4
 ###### Nov 19, 2026

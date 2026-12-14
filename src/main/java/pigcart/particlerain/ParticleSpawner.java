@@ -164,9 +164,9 @@ public final class ParticleSpawner {
                 float x = pos.getX() + relativePos.x + 0.5F;
                 float y = pos.getY() + relativePos.y + 0.5F;
                 float z = pos.getZ() + relativePos.z + 0.5F;
-                if (data.particleStyle == ParticleData.ParticleStyle.REGISTERED && data.registeredParticleId.equals("particlerain:streak")) {
+                if (data.id.equals("streak")) {
                     // handle literal edge case. this mod's structure sucks sorry.
-                    Minecraft.getInstance().particleEngine.add(new StreakParticle(level, x, y, z, direction, data.blockList));
+                    Minecraft.getInstance().particleEngine.add(new StreakParticle(level, x, y, z, direction, data));
                 } else {
                     data.particleStyle.spawn(level, x, y, z, data);
                 }

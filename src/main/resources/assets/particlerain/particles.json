@@ -214,8 +214,6 @@
     "spawnPos": "BLOCK_TOP"
   },
   "streak": {
-    "particleStyle": "REGISTERED",
-    "registeredParticleId": "particlerain:streak",
     "density": 0.2,
     "blockList": {
       "entries": [
@@ -225,7 +223,16 @@
       ],
       "isWhitelist": true
     },
-    "spawnPos": "BLOCK_SIDES"
+    "spawnPos": "BLOCK_SIDES",
+    "spriteLocations": [
+      "particlerain:streak"
+    ],
+    "size": 0.5,
+    "windStrength": 0.0,
+    "stormWindStrength": 0.0,
+    "opacity": 0.9,
+    "tintType": "WATER",
+    "rotationType": "VERTICAL"
   },
   "shrub": {
     "particleStyle": "BLOCK_MODEL",

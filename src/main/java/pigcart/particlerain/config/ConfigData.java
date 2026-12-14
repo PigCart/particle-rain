@@ -48,7 +48,9 @@ public class ConfigData {
         @Slider @Format(Percent.class)
         public float tintMix = 0.6F;
         public boolean dontTintWithShaders = true;
-        public boolean syncRegistries = true;
+        //? if fabric && >1.20.1 {
+        /*public boolean syncRegistries = true;
+        *///?}
         public boolean crossBiomeBorder = false;
         public boolean useHeightmapTemp = true;
         public Whitelist.BlockList weatherIgnoreBlocks = new Whitelist.BlockList(true,
@@ -61,13 +63,5 @@ public class ConfigData {
         public int rippleRes = 16;
         @OnChange(ReloadResources.class)
         public boolean rippleUsePackRes = true;
-    }
-
-    @NoGUI
-    public StreakOptions streak = new StreakOptions();
-    public static class StreakOptions {
-        @Slider @Format(Percent.class)
-        public float opacity = 0.9F;
-        public float size = 0.5F;
     }
 }

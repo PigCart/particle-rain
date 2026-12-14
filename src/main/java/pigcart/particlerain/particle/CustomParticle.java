@@ -51,8 +51,8 @@ public class CustomParticle extends WeatherParticle {
             "particlerain:heavy_rain_0", "particlerain:heavy_rain_1","particlerain:heavy_rain_2", "particlerain:heavy_rain_3"
     );
     public ParticleData data;
-    private float oCollisionAnimProgress = 1;
-    private float collisionAnimProgress = 1;
+    public float oCollisionAnimProgress = 1;
+    public float collisionAnimProgress = 1;
     public float speed = 0;
     float rotationVariation;
     BlockHitResult collision = null;

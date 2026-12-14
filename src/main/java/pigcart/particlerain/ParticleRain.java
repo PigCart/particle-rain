@@ -167,6 +167,7 @@ public class ParticleRain {
         final ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return new Vector3f();
         final ConfigData.WindOptions wind = getConfig().wind;
+        if (wind.strength == 0) return new Vector3f();
         float shift = level.getGameTime() * wind.modulationSpeed;
         float multiplier = wind.yLevelAdjustment? yLevelWindMultiplier(y) : 0;
         return new Vector3f(

@@ -74,7 +74,11 @@ public abstract class WeatherParticle extends /*? if >=1.21.9 {*/ /*SingleQuadPa
     public void move(double x, double y, double z) {
         // Sable wraps this method to apply velocity from the intersecting sub-level
         // easy fix is to just ignore it
-        setPos(this.x + this.xd ,this.y + this.yd ,this.z + this.zd);
+        if (hasPhysics) {
+            super.move(x, y, z);
+        } else {
+            setPos(this.x + this.xd, this.y + this.yd, this.z + this.zd);
+        }
     }
 
     @Override

@@ -6,7 +6,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
@@ -16,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.*;
 import pigcart.particlerain.VersionUtil;
 import pigcart.particlerain.TextureUtil;
-import pigcart.particlerain.config.Whitelist;
+import pigcart.particlerain.config.ParticleData;
 //? if >=1.21.9 {
 /*import net.minecraft.client.renderer.state./^?>=26.1{^//^level.^//^?}^/QuadParticleRenderState;
 import net.minecraft.util.RandomSource;
@@ -24,33 +23,22 @@ import net.minecraft.util.RandomSource;
 
 import static pigcart.particlerain.config.ConfigManager.getConfig;
 
-public class StreakParticle extends WeatherParticle {
+public class StreakParticle extends CustomParticle {
 
     private final Direction direction;
-    private final Whitelist.BlockList blockList;
 
-    public StreakParticle(ClientLevel level, double x, double y, double z, Direction direction, Whitelist.BlockList blockList) {
-        super(level, x, y, z, VersionUtil.getSprite(VersionUtil.getId("streak")));
-        if (getConfig().compat.waterTint) {
-            TextureUtil.copyRainTint(this, level, this.pos);
-        } else {
-            this.setColor(0.2f, 0.3f, 1.0f);
-        }
-        this.alpha = getConfig().streak.opacity;
-        this.quadSize = getConfig().streak.size;
-        this.setSize(0.01F, 0.01F);
+    public StreakParticle(ClientLevel level, double x, double y, double z, Direction direction, ParticleData data) {
+        super(level, x, y, z, data);
         this.hasPhysics = true;
         this.yd = -0.1;
-        this.roll = direction.get2DDataValue() * Mth.HALF_PI;
-
         this.direction = direction;
-        this.blockList = blockList;
+        this.alpha = data.opacity;
+        this.setSize(0.01F, 0.01F);
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (onGround) doCollisionAnim = true;
         if (this.age % 10 == 0) {
             if (random.nextBoolean()) {
                 this.gravity = random.nextFloat() / 10;
@@ -58,7 +46,18 @@ public class StreakParticle extends WeatherParticle {
                 this.gravity = 0;
             }
         }
+    }
 
+    @Override
+    public void onPositionUpdate() {
+
+    }
+
+    @Override
+    public void tickCollisions() {
+        if (onGround) {
+            doCollisionAnim = true;
+        }
         Vec3 start = new Vec3(x, y, z);
         Vec3 end = start.relative(direction.getOpposite(), 0.06F);
         BlockHitResult hit = level.clip(VersionUtil.getClipContext(start, end));
@@ -69,7 +68,7 @@ public class StreakParticle extends WeatherParticle {
                 Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.DRIPPING_WATER, x, y - 0.05, z, 0, 0, 0);
                 doCollisionAnim = true;
             }
-        } else if (!blockList.contains(stateBehind.getBlockHolder()) || !fluidState.isEmpty()) {
+        } else if (!data.blockList.contains(stateBehind.getBlockHolder()) || !fluidState.isEmpty()) {
             doCollisionAnim = true;
         }
     }
@@ -78,8 +77,13 @@ public class StreakParticle extends WeatherParticle {
     public void tickCollisionAnim() {
         gravity = 0;
         yd = 0;
-        this.alpha = alpha - 0.1F;
+        collisionAnimProgress -= 0.1F;
         if (alpha <= 0) remove();
+    }
+
+    @Override
+    public void tickFading() {
+        alpha *= collisionAnimProgress;
     }
 
     @Override
@@ -89,22 +93,8 @@ public class StreakParticle extends WeatherParticle {
         float y = (float) (Mth.lerp(f, this.yo, this.y) - camPos.y());
         float z = (float) (Mth.lerp(f, this.zo, this.z) - camPos.z());
 
-        Quaternionf quaternion = new Quaternionf(new AxisAngle4d(this.roll, 0, 1, 0));
+        Quaternionf quaternion = new Quaternionf(new AxisAngle4d(direction.get2DDataValue() * Mth.HALF_PI, 0, 1, 0));
         this.turnBackfaceFlipways(quaternion, new Vector3f(x, y, z));
         this.renderRotatedQuad(h, quaternion, x, y + quadSize, z, f);
-    }
-
-    public static class Provider implements ParticleProvider<SimpleParticleType> {
-
-        private final SpriteSet provider;
-
-        public Provider(SpriteSet provider) {
-            this.provider = provider;
-        }
-
-        @Override
-        public Particle createParticle(SimpleParticleType parameters, ClientLevel level, double x, double y, double z, double velocityX, double velocityY, double velocityZ/*? if >=1.21.9 {*//*, RandomSource random*//*?}*/) {
-            return new StreakParticle(level, x, y, z, Direction.getRandom(level.getRandom()), new Whitelist.BlockList());
-        }
     }
 }
